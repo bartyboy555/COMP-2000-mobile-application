@@ -50,9 +50,11 @@ public class signUp extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
+                UserModel userModel;
+
                 try {
                     // when passing the strings from edit text into user model remember the getText() otherwise it won't take the values
-                    UserModel userModel = new UserModel(et_fname.getText().toString(), et_lname.getText().toString(), et_email.getText().toString(), et_password.getText().toString(), sw_manager.isChecked());
+                    userModel = new UserModel(-1, et_fname.getText().toString(), et_lname.getText().toString(), et_email.getText().toString(), et_password.getText().toString(), sw_manager.isChecked());
 
                     // button test message
                     Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
@@ -60,7 +62,15 @@ public class signUp extends AppCompatActivity {
                 catch (Exception e){
                     // error message
                     Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
+                    userModel = new UserModel(-1, "error", "error", "error", "error", false);
                 }
+
+                DataBaseHelper dataBaseHelper = new DataBaseHelper(signUp.this);
+
+                boolean success = dataBaseHelper.addOne(userModel);
+
+                Toast.makeText(signUp.this, "Success= " + success, Toast.LENGTH_SHORT).show();
+
             }
         });
 
