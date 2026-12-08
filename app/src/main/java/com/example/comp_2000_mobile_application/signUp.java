@@ -59,30 +59,53 @@ public class signUp extends AppCompatActivity {
 
         // button listeners for the signup and view user buttons
 
+
+
         btn_signUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
                 UserModel userModel;
+                // getting text inputed from form into string variables for ease of use
+                String fNameText = et_fname.getText().toString();
+                String lNameText = et_lname.getText().toString();
+                String emailText = et_email.getText().toString();
+                String passwordText = et_password.getText().toString();
 
-                try {
-                    // when passing the strings from edit text into user model remember the getText() otherwise it won't take the values
-                    userModel = new UserModel(-1, et_fname.getText().toString(), et_lname.getText().toString(), et_email.getText().toString(), et_password.getText().toString(), sw_manager.isChecked());
 
-                    // button test message
-                    Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
-                }
-                catch (Exception e){
-                    // error message
-                    Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
-                    userModel = new UserModel(-1, "error", "error", "error", "error", false);
+                // checks if any input fields are empty
+                if (fNameText.isEmpty() || lNameText.isEmpty() || emailText.isEmpty() || passwordText.isEmpty()) {
+                    Toast.makeText(signUp.this, "Please fill in all the fields", Toast.LENGTH_SHORT).show();
                 }
 
-                DataBaseHelper dataBaseHelper = new DataBaseHelper(signUp.this);
+                else {
+                    // checks database for duplicate email
+                    if (dataBaseHelper.checkDuplicateEmail(emailText)) {
+                        Toast.makeText(signUp.this, "Email already exists, enter another email", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
 
-                boolean success = dataBaseHelper.addOne(userModel);
 
-                Toast.makeText(signUp.this, "Success= " + success, Toast.LENGTH_SHORT).show();
+                    // proceeds if form is filled correctly
+                    try {
+                        // when passing the strings from edit text into user model remember the getText() otherwise it won't take the values
+                        userModel = new UserModel(-1, fNameText, lNameText, emailText, passwordText, sw_manager.isChecked());
+
+                        // button test message
+                        Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        // error message
+                        Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
+                        userModel = new UserModel(-1, "error", "error", "error", "error", false);
+                    }
+
+                    DataBaseHelper dataBaseHelper = new DataBaseHelper(signUp.this);
+
+                    boolean success = dataBaseHelper.addOne(userModel);
+
+                    Toast.makeText(signUp.this, "Success= " + success, Toast.LENGTH_SHORT).show();
+
+                }
 
             }
         });

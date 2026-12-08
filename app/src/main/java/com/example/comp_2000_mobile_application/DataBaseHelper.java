@@ -97,4 +97,21 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         return returnList;
     }
 
+    public boolean checkDuplicateEmail(String COLUMN_EMAIL) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + USERS + " WHERE email = ?", new String[]{COLUMN_EMAIL});
+        if (cursor.getCount() > 0)
+            return true;
+        else return false;
+
+
+    }
+
+    public boolean checkLoginDetails(String COLUMN_EMAIL, String COLUMN_PASSWORD) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + USERS + " WHERE email = ? AND password = ?", new String[]{COLUMN_EMAIL, COLUMN_PASSWORD});
+        if (cursor.getCount() > 0)
+            return true;
+        else return false;
+    }
 }
