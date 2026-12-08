@@ -2,6 +2,7 @@ package com.example.comp_2000_mobile_application;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -14,6 +15,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.List;
+
 public class signUp extends AppCompatActivity {
 
     // references to buttons and controls on the layout
@@ -23,6 +26,9 @@ public class signUp extends AppCompatActivity {
     Switch sw_manager;
     ListView lv_userList;
 
+    ArrayAdapter userArrayAdaptor;
+
+    DataBaseHelper dataBaseHelper;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +49,13 @@ public class signUp extends AppCompatActivity {
         et_email = findViewById(R.id.signUpEmail);
         et_password = findViewById(R.id.signUpPassword);
         sw_manager = findViewById(R.id.sw_manager);
+        lv_userList = findViewById(R.id.lv_userList);
+
+        dataBaseHelper = new DataBaseHelper(signUp.this);
+
+
+        userArrayAdaptor = new ArrayAdapter<UserModel>(signUp.this, android.R.layout.simple_list_item_1, dataBaseHelper.getAllUsers());
+        lv_userList.setAdapter(userArrayAdaptor);
 
         // button listeners for the signup and view user buttons
 
@@ -74,11 +87,19 @@ public class signUp extends AppCompatActivity {
             }
         });
 
+        // view all users button
+
         btn_viewUsers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
+                List<UserModel> allUsers = dataBaseHelper.getAllUsers();
+
+                userArrayAdaptor = new ArrayAdapter<UserModel>(signUp.this, android.R.layout.simple_list_item_1, dataBaseHelper.getAllUsers());
+                lv_userList.setAdapter(userArrayAdaptor);
+
                 // button test message
-                Toast.makeText(signUp.this, "View users button", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(signUp.this, allUsers.toString(), Toast.LENGTH_LONG).show();
             }
         });
 

@@ -2,10 +2,14 @@ package com.example.comp_2000_mobile_application;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DataBaseHelper extends SQLiteOpenHelper {
 
@@ -54,4 +58,43 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
 
     }
+
+    public List <UserModel> getAllUsers() {
+
+        List<UserModel> returnList = new ArrayList<>();
+
+        // get data from database
+
+        String queryString = "SELECT * FROM " + USERS;
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(queryString, null);
+
+        if (cursor.moveToFirst()) {
+            // loop through the cursor (result set), create new user objects and put them into return list
+
+            do {
+                int userID = cursor.getInt(0);
+                String fName = cursor.getString(1);
+                String lName = cursor.getString (2);
+                String email = cursor.getString(3);
+                String password = cursor.getString(4);
+                boolean isManager = cursor.getInt(5) == 1 ? true: false;
+
+                UserModel newUser = new UserModel(userID, fName, lName, email, password, isManager);
+                returnList.add(newUser);
+
+            } while (cursor.moveToNext());
+        }
+        else {
+            /* do nothing if failure */
+        }
+
+        // close cursor and db when done
+        cursor.close();
+        db.close();
+        return returnList;
+    }
+
 }
