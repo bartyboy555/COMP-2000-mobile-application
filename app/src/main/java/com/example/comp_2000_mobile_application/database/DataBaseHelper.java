@@ -1,4 +1,6 @@
-package com.example.comp_2000_mobile_application;
+package com.example.comp_2000_mobile_application.database;
+import com.example.comp_2000_mobile_application.models.RoomModel;
+import com.example.comp_2000_mobile_application.models.UserModel;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -7,6 +9,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
+
+import com.example.comp_2000_mobile_application.models.UserModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +24,11 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_EMAIL = "EMAIL";
     public static final String COLUMN_PASSWORD = "PASSWORD";
     public static final String COLUMN_MANAGER = "MANAGER";
+    public static final String ROOMS_TABLE = "ROOMS";
+    public static final String COLUMN_ROOM_ID = "room_id";
+    public static final String COLUMN_ROOM_NAME = "room_name";
+    public static final String COLUMN_ROOM_CAPACITY = "room_capacity";
+    public static final String COLUMN_ROOM_TYPE = "room_type";
 
     public DataBaseHelper(@Nullable Context context) {
         super(context, "UsersAndRooms.db", null, 1);
@@ -28,9 +37,10 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     // this method is called the first time the database is accessed
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String createTableStatement = "CREATE TABLE " + USERS + " (" + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_FNAME + " VARCHAR, " + COLUM_LNAME + " VARCHAR, " + COLUMN_EMAIL + " VARCHAR, " + COLUMN_PASSWORD + " VARCHAR, " + COLUMN_MANAGER + " BOOL )";
+        String createUsersTableStatement = "CREATE TABLE " + USERS + " (" + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_FNAME + " VARCHAR, " + COLUM_LNAME + " VARCHAR, " + COLUMN_EMAIL + " VARCHAR, " + COLUMN_PASSWORD + " VARCHAR, " + COLUMN_MANAGER + " BOOL )";
+    String createRoomsTableStatement = "CREATE TABLE " + ROOMS_TABLE + " (" + COLUMN_ROOM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_ROOM_NAME + " VARCHAR, " + COLUMN_ROOM_TYPE + " VARCHAR " + COLUMN_ROOM_CAPACITY + " INT)";
 
-        db.execSQL(createTableStatement);
+        db.execSQL(createUsersTableStatement);
     }
 
     // this method is called when the database changes or gets updated
@@ -43,11 +53,11 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
 
-        cv.put(COLUMN_FNAME, usermodel.firstName);
-        cv.put(COLUM_LNAME, usermodel.lastName);
-        cv.put(COLUMN_EMAIL, usermodel.email);
-        cv.put(COLUMN_PASSWORD, usermodel.password);
-        cv.put(COLUMN_MANAGER, usermodel.isManager);
+        cv.put(COLUMN_FNAME, usermodel.getFirstName());
+        cv.put(COLUM_LNAME, usermodel.getLastName());
+        cv.put(COLUMN_EMAIL, usermodel.getEmail());
+        cv.put(COLUMN_PASSWORD, usermodel.getPassword());
+        cv.put(COLUMN_MANAGER, usermodel.isManager());
 
         long insert = db.insert(USERS, null, cv);
         if (insert == -1) {
@@ -55,7 +65,6 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         } else {
             return true;
         }
-
 
     }
 

@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application;
+package com.example.comp_2000_mobile_application.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,6 +11,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.database.DataBaseHelper;
 
 public class  MainActivity extends AppCompatActivity {
 

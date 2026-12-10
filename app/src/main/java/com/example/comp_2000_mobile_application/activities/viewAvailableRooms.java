@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application;
+package com.example.comp_2000_mobile_application.activities;
 
 
 import android.app.AlertDialog;
@@ -8,13 +8,13 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 
-import androidx.appcompat.widget.Toolbar;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.comp_2000_mobile_application.R;
 
 import java.util.Calendar;
 

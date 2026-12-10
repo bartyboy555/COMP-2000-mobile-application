@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application;
+package com.example.comp_2000_mobile_application.models;
 
 public class UserModel {
 
