@@ -123,4 +123,12 @@ public class DataBaseHelper extends SQLiteOpenHelper {
             return true;
         else return false;
     }
+
+    public boolean checkIfManager(String COLUMN_EMAIL, String COLUMN_MANAGER) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + USERS + " WHERE email = ? AND MANAGER = ?", new String[]{COLUMN_EMAIL, COLUMN_MANAGER});
+        if (cursor.getCount() > 0)
+            return true;
+        else return false;
+    }
 }

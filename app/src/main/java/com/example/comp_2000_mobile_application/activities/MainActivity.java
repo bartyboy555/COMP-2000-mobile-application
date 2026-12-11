@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -45,20 +46,27 @@ public class  MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 boolean isUserLogged = dataBaseHelper.checkLoginDetails(et_email.getText().toString(), et_password.getText().toString());
                 if (isUserLogged) {
-                    Intent i = new Intent(MainActivity.this, homepage.class);
-                    startActivity(i);
+                    // if users inputed email and password is correct send them to user/manager homepage
+                    boolean isUserManager = dataBaseHelper.checkIfManager(et_email.getText().toString(), "1");
+                    if (isUserManager) {
+                        // if user is manager send them to manager homepage
+                        Intent i = new Intent(MainActivity.this, ManagerHomepage.class);
+                        startActivity(i);
+                    }
+                    else {
+                        // else send them to regular homepage
+                        Intent i = new Intent(MainActivity.this, homepage.class);
+                        startActivity(i);
+                    }
+                }
+                else {
+                    // else show error message if user is not found or incorrect inputs
+                    Toast.makeText(MainActivity.this, "User not found or incorrect email/password", Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
     }
-
-    /*public void loginUser (View v) {
-        // logs in user and sends them to homepage
-        Intent i = new Intent(this, homepage.class);
-        startActivity(i);
-    }
-    */
 
 
     public void launchSignUp (View v) {
