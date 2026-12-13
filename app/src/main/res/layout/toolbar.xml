@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<com.example.comp_2000_mobile_application.activities.CustomToolBar
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="56dp"
@@ -28,4 +28,4 @@
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="8dp" />
 
-</RelativeLayout>
+</com.example.comp_2000_mobile_application.activities.CustomToolBar>
