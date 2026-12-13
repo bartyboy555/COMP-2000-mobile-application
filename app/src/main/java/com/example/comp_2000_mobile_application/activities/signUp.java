@@ -1,5 +1,6 @@
 package com.example.comp_2000_mobile_application.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -47,19 +48,17 @@ public class signUp extends AppCompatActivity {
         // connecting button and edit text variables by id
 
         btn_signUp = findViewById(R.id.signUpButton);
-        btn_viewUsers = findViewById(R.id.btn_viewUsers);
         et_fname = findViewById(R.id.enterFirstName);
         et_lname = findViewById(R.id.enterLastName);
         et_email = findViewById(R.id.signUpEmail);
         et_password = findViewById(R.id.signUpPassword);
         sw_manager = findViewById(R.id.sw_manager);
-        lv_userList = findViewById(R.id.lv_userList);
+
 
         dataBaseHelper = new DataBaseHelper(signUp.this);
 
 
-        userArrayAdaptor = new ArrayAdapter<UserModel>(signUp.this, android.R.layout.simple_list_item_1, dataBaseHelper.getAllUsers());
-        lv_userList.setAdapter(userArrayAdaptor);
+
 
         // button listeners for the signup and view user buttons
 
@@ -96,7 +95,7 @@ public class signUp extends AppCompatActivity {
                         userModel = new UserModel(-1, fNameText, lNameText, emailText, passwordText, sw_manager.isChecked());
 
                         // button test message
-                        Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
                     } catch (Exception e) {
                         // error message
                         Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
@@ -108,27 +107,14 @@ public class signUp extends AppCompatActivity {
                     boolean success = dataBaseHelper.addOne(userModel);
 
                     Toast.makeText(signUp.this, "Success= " + success, Toast.LENGTH_SHORT).show();
+                    Intent i = new Intent(signUp.this, MainActivity.class);
+                    startActivity(i);
 
                 }
 
             }
         });
 
-        // view all users button
-
-        btn_viewUsers.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                List<UserModel> allUsers = dataBaseHelper.getAllUsers();
-
-                userArrayAdaptor = new ArrayAdapter<UserModel>(signUp.this, android.R.layout.simple_list_item_1, dataBaseHelper.getAllUsers());
-                lv_userList.setAdapter(userArrayAdaptor);
-
-                // button test message
-                //Toast.makeText(signUp.this, allUsers.toString(), Toast.LENGTH_LONG).show();
-            }
-        });
 
 
     }

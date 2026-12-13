@@ -13,15 +13,26 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.adapters.RoomAdapter;
+import com.example.comp_2000_mobile_application.database.DataBaseHelper;
+import com.example.comp_2000_mobile_application.models.RoomModel;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 
 public class viewAvailableRooms extends AppCompatActivity {
 
     private DatePickerDialog datePickerDialog;
     private Button dateButton;
+
+    RecyclerView roomsRecyclerView;
+
+    DataBaseHelper dataBaseHelper;
+    RoomAdapter roomAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +49,21 @@ public class viewAvailableRooms extends AppCompatActivity {
         initDatePicker();
         dateButton = findViewById(R.id.datePickerButton);
 
+        dataBaseHelper = new DataBaseHelper(this);
+
+        roomsRecyclerView = findViewById(R.id.roomsRecyclerView);
+
+        // configure recycler view
+
+        roomsRecyclerView.setLayoutManager(
+                new LinearLayoutManager(this));
+
+        // get rooms from database
+        ArrayList<RoomModel> rooms = dataBaseHelper.getAllRooms();
+
+        roomAdapter = new RoomAdapter(rooms);
+
+        roomsRecyclerView.setAdapter(roomAdapter);
     }
 
     private void initDatePicker() {

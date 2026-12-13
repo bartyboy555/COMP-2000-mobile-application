@@ -37,10 +37,26 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     // this method is called the first time the database is accessed
     @Override
     public void onCreate(SQLiteDatabase db) {
+        // create table statements
         String createUsersTableStatement = "CREATE TABLE " + USERS + " (" + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_FNAME + " VARCHAR, " + COLUM_LNAME + " VARCHAR, " + COLUMN_EMAIL + " VARCHAR, " + COLUMN_PASSWORD + " VARCHAR, " + COLUMN_MANAGER + " BOOL )";
-    String createRoomsTableStatement = "CREATE TABLE " + ROOMS_TABLE + " (" + COLUMN_ROOM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_ROOM_NAME + " VARCHAR, " + COLUMN_ROOM_TYPE + " VARCHAR " + COLUMN_ROOM_CAPACITY + " INT)";
+        String createRoomsTableStatement = "CREATE TABLE " + ROOMS_TABLE + " (" + COLUMN_ROOM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_ROOM_NAME + " VARCHAR, " + COLUMN_ROOM_TYPE + " VARCHAR, " + COLUMN_ROOM_CAPACITY + " INT )";
+
+        // create rooms statements
+        String createRoomsStatement = "INSERT INTO " + ROOMS_TABLE + " (" + COLUMN_ROOM_NAME + ", " + COLUMN_ROOM_CAPACITY + ", " + COLUMN_ROOM_TYPE + ") VALUES " +
+                "('Meeting Room 1', 6, 'Meetings')," +
+                "('Meeting Room 2', 8, 'Meetings')," +
+                "('Meeting Room 3', 12, 'Meetings')," +
+                "('Meeting Room 4', 11, 'Meetings')," +
+                "('Meeting Room 5', 4, 'Meetings')," +
+                "('Seminar Room 1', 20, 'Seminar')," +
+                "('Seminar Room 2', 30, 'Seminar')";
+
+
 
         db.execSQL(createUsersTableStatement);
+        db.execSQL(createRoomsTableStatement);
+        db.execSQL(createRoomsStatement);
+
     }
 
     // this method is called when the database changes or gets updated
@@ -106,6 +122,38 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         return returnList;
     }
 
+    public ArrayList<RoomModel> getAllRooms() {
+
+        ArrayList<RoomModel> rooms = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT * FROM " + ROOMS_TABLE + ";", null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("room_id"));
+
+                String name = cursor.getString(cursor.getColumnIndexOrThrow("room_name"));
+
+                String type = cursor.getString(cursor.getColumnIndexOrThrow("room_type"));
+
+                int capacity = cursor.getInt(cursor.getColumnIndexOrThrow("room_capacity"));
+
+
+
+                rooms.add(new RoomModel(id, name, type, capacity));
+            }
+            while (cursor.moveToNext());
+        }
+
+        cursor.close();
+
+        return rooms;
+
+    };
+
     public boolean checkDuplicateEmail(String COLUMN_EMAIL) {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM " + USERS + " WHERE email = ?", new String[]{COLUMN_EMAIL});
@@ -132,3 +180,4 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         else return false;
     }
 }
+
