@@ -1,34 +1,49 @@
 package com.example.comp_2000_mobile_application.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class UserModel {
 
-     int id;
-     String firstName, lastName, email, password;
-     boolean isManager;
+    @SerializedName("username")
+    String userName;
+    @SerializedName("firstname")
+    String firstName;
+    @SerializedName("lastname")
+    String lastName;
+    @SerializedName("email")
+    String email;
+    @SerializedName("password")
+    String password;
+    @SerializedName("contact")
+    String contact;
+    @SerializedName("usertype")
+    String userType;
 
-     // constructors
+    // constructors
 
-
-    public UserModel(int id, String firstName, String lastName, String email, String password, boolean isManager) {
-        this.id = id;
+    public UserModel(String userName, String firstName, String lastName, String email, String password, String contact, String userType) {
+        this.userName = userName;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.password = password;
-        this.isManager = isManager;
+        this.contact = contact;
+        this.userType = userType;
     }
+
 
     //toString
 
     @Override
     public String toString() {
         return "UserModel{" +
-                "id=" + id +
+                "userName='" + userName + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", email='" + email + '\'' +
                 ", password='" + password + '\'' +
-                ", isManager=" + isManager +
+                ", contact='" + contact + '\'' +
+                ", userType='" + userType + '\'' +
                 '}';
     }
 
@@ -36,36 +51,12 @@ public class UserModel {
     // getters and setters
 
 
-    public int getId() {
-        return id;
+    public String getUserName() {
+        return userName;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     public String getPassword() {
@@ -76,11 +67,43 @@ public class UserModel {
         this.password = password;
     }
 
-    public boolean isManager() {
-        return isManager;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setManager(boolean manager) {
-        isManager = manager;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getContact() {
+        return contact;
+    }
+
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
+    public String getUserType() {
+        return userType;
+    }
+
+    public void setUserType(String userType) {
+        this.userType = userType;
     }
 }

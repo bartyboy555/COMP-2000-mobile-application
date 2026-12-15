@@ -18,6 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
 import com.example.comp_2000_mobile_application.database.DataBaseHelper;
+import com.example.comp_2000_mobile_application.database.EmployeeService;
 import com.example.comp_2000_mobile_application.models.UserModel;
 
 import java.util.List;
@@ -26,14 +27,15 @@ public class signUp extends AppCompatActivity {
 
     // references to buttons and controls on the layout
 
-    Button btn_signUp, btn_viewUsers;
-    EditText et_fname, et_lname, et_email, et_password;
+    Button btn_signUp;
+    EditText et_username,et_fname, et_lname, et_email, et_password, et_contactnumber;
     Switch sw_manager;
-    ListView lv_userList;
 
-    ArrayAdapter userArrayAdaptor;
+
+
 
     DataBaseHelper dataBaseHelper;
+    EmployeeService employeeService;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,14 +50,14 @@ public class signUp extends AppCompatActivity {
         // connecting button and edit text variables by id
 
         btn_signUp = findViewById(R.id.signUpButton);
+        et_username = findViewById(R.id.signUpUsername);
         et_fname = findViewById(R.id.enterFirstName);
         et_lname = findViewById(R.id.enterLastName);
         et_email = findViewById(R.id.signUpEmail);
         et_password = findViewById(R.id.signUpPassword);
+        et_contactnumber = findViewById(R.id.signUpContactNumber);
         sw_manager = findViewById(R.id.sw_manager);
 
-
-        dataBaseHelper = new DataBaseHelper(signUp.this);
 
 
 
@@ -69,48 +71,48 @@ public class signUp extends AppCompatActivity {
             public void onClick(View v) {
 
                 UserModel userModel;
+
                 // getting text inputed from form into string variables for ease of use
+                String usernameText = et_username.getText().toString();
                 String fNameText = et_fname.getText().toString();
                 String lNameText = et_lname.getText().toString();
                 String emailText = et_email.getText().toString();
                 String passwordText = et_password.getText().toString();
+                String contactNumberText = et_contactnumber.getText().toString();
+                String userType;
 
 
                 // checks if any input fields are empty
                 if (fNameText.isEmpty() || lNameText.isEmpty() || emailText.isEmpty() || passwordText.isEmpty()) {
                     Toast.makeText(signUp.this, "Please fill in all the fields", Toast.LENGTH_SHORT).show();
+                    return;
                 }
 
-                else {
-                    // checks database for duplicate email
-                    if (dataBaseHelper.checkDuplicateEmail(emailText)) {
-                        Toast.makeText(signUp.this, "Email already exists, enter another email", Toast.LENGTH_SHORT).show();
-                        return;
+
+                // proceeds if form is filled correctly
+                try {
+                    // gets user type based on checkbox input
+                    if (sw_manager.isChecked()) {
+                        userType = "Manager";
+                    } else {
+                        userType = "Employee";
                     }
+                    // when passing the strings from edit text into user model remember the getText() otherwise it won't take the values
+                    userModel = new UserModel(usernameText, fNameText, lNameText, emailText, passwordText, contactNumberText, userType);
 
-
-                    // proceeds if form is filled correctly
-                    try {
-                        // when passing the strings from edit text into user model remember the getText() otherwise it won't take the values
-                        userModel = new UserModel(-1, fNameText, lNameText, emailText, passwordText, sw_manager.isChecked());
-
-                        // button test message
-                        //Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
-                    } catch (Exception e) {
-                        // error message
-                        Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
-                        userModel = new UserModel(-1, "error", "error", "error", "error", false);
-                    }
-
-                    DataBaseHelper dataBaseHelper = new DataBaseHelper(signUp.this);
-
-                    boolean success = dataBaseHelper.addOne(userModel);
-
-                    Toast.makeText(signUp.this, "Success= " + success, Toast.LENGTH_SHORT).show();
-                    Intent i = new Intent(signUp.this, MainActivity.class);
-                    startActivity(i);
-
+                    // button test message
+                    //Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
+                    EmployeeService.addUser(signUp.this, userModel);
+                } catch (Exception e) {
+                    // error message
+                    Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
                 }
+
+
+                Toast.makeText(signUp.this, "Sign up Successful", Toast.LENGTH_SHORT).show();
+
+
+
 
             }
         });

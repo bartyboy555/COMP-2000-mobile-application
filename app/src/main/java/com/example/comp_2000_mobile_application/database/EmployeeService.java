@@ -1,0 +1,73 @@
+package com.example.comp_2000_mobile_application.database;
+
+import android.content.Context;
+import android.util.Log;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.comp_2000_mobile_application.models.UserModel;
+import com.google.gson.Gson;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+public class EmployeeService {
+
+    private static final String BASE_URL =  "http://10.240.72.28/comp2000/coursework/";
+    private static RequestQueue requestQueue;
+    private static final Gson gson = new Gson();
+
+    // initialize RequestQueue if needed
+    private static void initQueue(Context context) {
+        if (requestQueue == null) {
+            requestQueue = Volley.newRequestQueue(context.getApplicationContext());
+        }
+    }
+
+    public static void addUser(Context context, UserModel userModel) {
+        initQueue(context);
+        String url = BASE_URL + "create_user/25100171";
+
+        try {
+            JSONObject jsonRequest = new JSONObject(gson.toJson(userModel));
+
+            JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, jsonRequest,
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            //onSuccess - log the message from the api response
+                            String message = response.optString("message", "User added successfully");
+                            Log.d("EmployeeService", message);
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            // error behaviour -log the error
+                            Log.e("API_ERROR", "Error added user: " + error);
+
+                            if (error.networkResponse !=null) {
+                                // logs network error status code
+                                Log.e("API_ERROR", "Status code: " + error.networkResponse.statusCode);
+
+                                String responseBody = new String(error.networkResponse.data);
+
+                                Log.e("API_ERROR", "Response body: " + responseBody);
+                            } else {
+                                Log.e("API_ERROR", "no network response received");
+                            }
+
+                        }
+                    }
+            );
+            requestQueue.add(request);
+        }catch (JSONException e) {
+            Log.e("EmployeeError", "invalid JSON format" + e.getMessage());
+        }
+    }
+
+}

@@ -73,7 +73,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         cv.put(COLUM_LNAME, usermodel.getLastName());
         cv.put(COLUMN_EMAIL, usermodel.getEmail());
         cv.put(COLUMN_PASSWORD, usermodel.getPassword());
-        cv.put(COLUMN_MANAGER, usermodel.isManager());
+        //cv.put(COLUMN_MANAGER, usermodel.isManager());
 
         long insert = db.insert(USERS, null, cv);
         if (insert == -1) {
@@ -107,8 +107,8 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                 String password = cursor.getString(4);
                 boolean isManager = cursor.getInt(5) == 1 ? true: false;
 
-                UserModel newUser = new UserModel(userID, fName, lName, email, password, isManager);
-                returnList.add(newUser);
+                //UserModel newUser = new UserModel(userID, fName, lName, email, password, isManager);
+                //returnList.add(newUser);
 
             } while (cursor.moveToNext());
         }
