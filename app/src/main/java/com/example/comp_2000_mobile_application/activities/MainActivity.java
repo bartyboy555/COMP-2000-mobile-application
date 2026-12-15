@@ -14,15 +14,14 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
-import com.example.comp_2000_mobile_application.database.DataBaseHelper;
+import com.example.comp_2000_mobile_application.database.EmployeeService;
 
 public class  MainActivity extends AppCompatActivity {
 
     // all declarations before anything is created on activity
 
-    DataBaseHelper dataBaseHelper;
     Button loginBtn;
-    EditText et_email, et_password;
+    EditText et_userName, et_password;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,34 +34,51 @@ public class  MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        dataBaseHelper = new DataBaseHelper(this);
 
-        et_email = findViewById(R.id.editTextEmail);
+        et_userName = findViewById(R.id.editTextUsername);
         et_password = findViewById(R.id.editTextPassword);
         loginBtn = findViewById(R.id.loginBtnView);
 
         loginBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean isUserLogged = dataBaseHelper.checkLoginDetails(et_email.getText().toString(), et_password.getText().toString());
-                if (isUserLogged) {
-                    // if users inputed email and password is correct send them to user/manager homepage
-                    boolean isUserManager = dataBaseHelper.checkIfManager(et_email.getText().toString(), "1");
-                    if (isUserManager) {
-                        // if user is manager send them to manager homepage
-                        Intent i = new Intent(MainActivity.this, ManagerHomepage.class);
-                        startActivity(i);
-                    }
-                    else {
-                        // else send them to regular homepage
-                        Intent i = new Intent(MainActivity.this, homepage.class);
-                        startActivity(i);
-                    }
+                String username = et_userName.getText().toString().trim();
+                String password = et_password.getText().toString();
+
+                // check if inputs are empty
+                if (username.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Please enter username and password", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-                else {
-                    // else show error message if user is not found or incorrect inputs
-                    Toast.makeText(MainActivity.this, "User not found or incorrect email/password", Toast.LENGTH_SHORT).show();
-                }
+
+                EmployeeService.loginUser(MainActivity.this, username, password, new EmployeeService.loginCallBack() {
+                    @Override
+                    public void onSuccess(String userType) {
+                        // display success message
+                        Toast.makeText(MainActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
+
+                        // navigate to manager homepage if user is manager
+                        if (userType.equalsIgnoreCase("Manager")) {
+                            Intent i = new Intent(MainActivity.this, ManagerHomepage.class);
+                            startActivity(i);
+                        }
+                        // navigate to normal homepage if user is employee
+                        else if (userType.equalsIgnoreCase("Employee")) {
+                            Intent i = new Intent(MainActivity.this, Homepage.class);
+                            startActivity(i);
+                        }
+
+                    }
+
+                    @Override
+                    public void onFailure(String message) {
+                        // display error message
+                        Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
+
+
+                    }
+                });
+
             }
         });
 
@@ -71,7 +87,7 @@ public class  MainActivity extends AppCompatActivity {
 
     public void launchSignUp (View v) {
         // logs in user and sends them to homepage
-        Intent i = new Intent(this, signUp.class);
+        Intent i = new Intent(this, SignUp.class);
         startActivity(i);
     }
 }

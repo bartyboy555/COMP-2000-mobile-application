@@ -24,7 +24,7 @@ import com.example.comp_2000_mobile_application.models.RoomModel;
 import java.util.ArrayList;
 import java.util.Calendar;
 
-public class viewAvailableRooms extends AppCompatActivity {
+public class ViewAvailableRooms extends AppCompatActivity {
 
     private DatePickerDialog datePickerDialog;
     private Button dateButton;

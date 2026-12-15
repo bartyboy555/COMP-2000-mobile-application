@@ -70,4 +70,65 @@ public class EmployeeService {
         }
     }
 
+    public interface loginCallBack {
+        void onSuccess(String userType);
+        void onFailure(String message);
+    }
+
+    public static void loginUser(Context context, String username, String password, loginCallBack callback) {
+        initQueue(context);
+
+        // encodes username in api url to give correct format for the api encase username has spaces or other special characters
+        String url = BASE_URL + "read_user/25100171/" + android.net.Uri.encode(username);
+
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+
+                response -> {
+                    try {
+
+                        // get nested user object
+                        JSONObject user = response.getJSONObject("user");
+
+                        String returnedUsername = user.getString("username");
+                        String returnedPassword = user.getString("password");
+                        String userType = user.getString("usertype");
+
+                        // check credentials
+                        if (username.equals(returnedUsername) && password.equals(returnedPassword)) {
+                            callback.onSuccess(userType);
+                        }else {
+                            callback.onFailure("Incorrect username or password");
+                        }
+                    } catch (JSONException e) {
+                        Log.e("LOGIN ERROR", "Error parsing user response", e);
+                        callback.onFailure("unable to process login response");
+                    }
+                },
+
+                error -> {
+                    Log.e("LOGIN ERROR", "Login request failed", error);
+
+                    if (error.networkResponse != null) {
+
+                        int statusCode = error.networkResponse.statusCode;
+
+                        if (statusCode == 404) {
+                            callback.onFailure("User not found");
+                        } else {
+                            callback.onFailure("Login request failed: " + statusCode);
+                        }
+
+                    } else {
+                        callback.onFailure("Unable to connect to server");
+                    }
+                }
+
+        );
+
+        requestQueue.add(request);
+    }
+
 }

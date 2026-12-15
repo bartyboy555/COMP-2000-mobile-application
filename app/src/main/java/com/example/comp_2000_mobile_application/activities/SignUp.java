@@ -1,12 +1,9 @@
 package com.example.comp_2000_mobile_application.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.Switch;
 import android.widget.Toast;
 
@@ -21,9 +18,7 @@ import com.example.comp_2000_mobile_application.database.DataBaseHelper;
 import com.example.comp_2000_mobile_application.database.EmployeeService;
 import com.example.comp_2000_mobile_application.models.UserModel;
 
-import java.util.List;
-
-public class signUp extends AppCompatActivity {
+public class SignUp extends AppCompatActivity {
 
     // references to buttons and controls on the layout
 
@@ -84,7 +79,7 @@ public class signUp extends AppCompatActivity {
 
                 // checks if any input fields are empty
                 if (fNameText.isEmpty() || lNameText.isEmpty() || emailText.isEmpty() || passwordText.isEmpty()) {
-                    Toast.makeText(signUp.this, "Please fill in all the fields", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SignUp.this, "Please fill in all the fields", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -102,14 +97,14 @@ public class signUp extends AppCompatActivity {
 
                     // button test message
                     //Toast.makeText(signUp.this, userModel.toString(), Toast.LENGTH_SHORT).show();
-                    EmployeeService.addUser(signUp.this, userModel);
+                    EmployeeService.addUser(SignUp.this, userModel);
                 } catch (Exception e) {
                     // error message
-                    Toast.makeText(signUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SignUp.this, "Error signing up user", Toast.LENGTH_SHORT).show();
                 }
 
 
-                Toast.makeText(signUp.this, "Sign up Successful", Toast.LENGTH_SHORT).show();
+                Toast.makeText(SignUp.this, "Sign up Successful", Toast.LENGTH_SHORT).show();
 
 
 

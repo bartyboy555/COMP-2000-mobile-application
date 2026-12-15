@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
 
-public class homepage extends AppCompatActivity {
+public class Homepage extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +28,7 @@ public class homepage extends AppCompatActivity {
 
     public void launchAvailableRooms (View v) {
         // logs in user and sends them to homepage
-        Intent i = new Intent(this, viewAvailableRooms.class);
+        Intent i = new Intent(this, ViewAvailableRooms.class);
         startActivity(i);
     }
 }

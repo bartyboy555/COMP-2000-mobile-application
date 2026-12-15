@@ -27,15 +27,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activities.homepage"
+            android:name=".activities.Homepage"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.viewAvailableRooms"
+            android:name=".activities.ViewAvailableRooms"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.signUp"
+            android:name=".activities.SignUp"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
