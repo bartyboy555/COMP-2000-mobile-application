@@ -1,5 +1,6 @@
 package com.example.comp_2000_mobile_application.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -105,6 +106,9 @@ public class SignUp extends AppCompatActivity {
 
 
                 Toast.makeText(SignUp.this, "Sign up Successful", Toast.LENGTH_SHORT).show();
+
+                Intent i = new Intent(SignUp.this, MainActivity.class);
+                startActivity(i);
 
 
 

@@ -17,29 +17,45 @@ import java.util.List;
 
 public class DataBaseHelper extends SQLiteOpenHelper {
 
-    public static final String USERS = "USERS";
-    public static final String COLUMN_ID = "ID";
-    public static final String COLUMN_FNAME = "FNAME";
-    public static final String COLUM_LNAME = "LNAME";
-    public static final String COLUMN_EMAIL = "EMAIL";
-    public static final String COLUMN_PASSWORD = "PASSWORD";
-    public static final String COLUMN_MANAGER = "MANAGER";
     public static final String ROOMS_TABLE = "ROOMS";
     public static final String COLUMN_ROOM_ID = "room_id";
     public static final String COLUMN_ROOM_NAME = "room_name";
     public static final String COLUMN_ROOM_CAPACITY = "room_capacity";
     public static final String COLUMN_ROOM_TYPE = "room_type";
+    public static final String BOOKINGS_TABLE = "BOOKINGS";
+    public static final String COLUMN_BOOKING_ID = "booking_id";
+    public static final String COLUMN_USERNAME = "username";
+    public static final String COLUMN_BOOKING_DATE = "booking_date";
+    public static final String COLUMN_START_TIME = "start_time";
+    public static final String COLUMN_END_TIME = "end_time";
+    public static final String COLUMN_BOOKING_STATUS = "booking_status";
 
     public DataBaseHelper(@Nullable Context context) {
-        super(context, "UsersAndRooms.db", null, 1);
+        super(context, "BookingsAndRooms.db", null, 1);
     }
 
     // this method is called the first time the database is accessed
     @Override
     public void onCreate(SQLiteDatabase db) {
         // create table statements
-        String createUsersTableStatement = "CREATE TABLE " + USERS + " (" + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_FNAME + " VARCHAR, " + COLUM_LNAME + " VARCHAR, " + COLUMN_EMAIL + " VARCHAR, " + COLUMN_PASSWORD + " VARCHAR, " + COLUMN_MANAGER + " BOOL )";
-        String createRoomsTableStatement = "CREATE TABLE " + ROOMS_TABLE + " (" + COLUMN_ROOM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + COLUMN_ROOM_NAME + " VARCHAR, " + COLUMN_ROOM_TYPE + " VARCHAR, " + COLUMN_ROOM_CAPACITY + " INT )";
+
+        String createRoomsTableStatement =
+                "CREATE TABLE " + ROOMS_TABLE +
+                        " (" + COLUMN_ROOM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        COLUMN_ROOM_NAME + " TEXT, " +
+                        COLUMN_ROOM_TYPE + " TEXT, " +
+                        COLUMN_ROOM_CAPACITY + " INT )";
+
+        String createBookingsTable =
+                "CREATE TABLE " + BOOKINGS_TABLE +
+                        " (" + COLUMN_BOOKING_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        COLUMN_USERNAME + " TEXT NOT NULL, " +
+                        COLUMN_ROOM_ID + " INTEGER NOT NULL, " +
+                        COLUMN_BOOKING_DATE + " TEXT NOT NULL, " +
+                        COLUMN_START_TIME + " TEXT NOT NULL, " +
+                        COLUMN_END_TIME + " TEXT NOT NULL, " +
+                        COLUMN_BOOKING_STATUS + " TEXT DEFAULT 'PENDING')";
+
 
         // create rooms statements
         String createRoomsStatement = "INSERT INTO " + ROOMS_TABLE + " (" + COLUMN_ROOM_NAME + ", " + COLUMN_ROOM_CAPACITY + ", " + COLUMN_ROOM_TYPE + ") VALUES " +
@@ -53,9 +69,12 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
 
 
-        db.execSQL(createUsersTableStatement);
+
+        // executing SQL statements
+
         db.execSQL(createRoomsTableStatement);
         db.execSQL(createRoomsStatement);
+        db.execSQL(createBookingsTable);
 
     }
 
@@ -65,6 +84,45 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
     }
 
+
+
+
+    public ArrayList<RoomModel> getAllRooms() {
+
+        ArrayList<RoomModel> rooms = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT * FROM " + ROOMS_TABLE + ";", null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(
+                        cursor.getColumnIndexOrThrow("room_id"));
+
+                String name = cursor.getString(cursor.getColumnIndexOrThrow("room_name"));
+
+                String type = cursor.getString(cursor.getColumnIndexOrThrow("room_type"));
+
+                int capacity = cursor.getInt(cursor.getColumnIndexOrThrow("room_capacity"));
+
+
+
+                rooms.add(new RoomModel(id, name, type, capacity));
+            }
+            while (cursor.moveToNext());
+        }
+
+        cursor.close();
+
+        return rooms;
+
+    };
+
+
+
+    // redundant User SQL functions
+     /*
     public boolean addOne(UserModel usermodel) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
@@ -73,7 +131,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         cv.put(COLUM_LNAME, usermodel.getLastName());
         cv.put(COLUMN_EMAIL, usermodel.getEmail());
         cv.put(COLUMN_PASSWORD, usermodel.getPassword());
-        //cv.put(COLUMN_MANAGER, usermodel.isManager());
+        cv.put(COLUMN_MANAGER, usermodel.isManager());
 
         long insert = db.insert(USERS, null, cv);
         if (insert == -1) {
@@ -113,46 +171,15 @@ public class DataBaseHelper extends SQLiteOpenHelper {
             } while (cursor.moveToNext());
         }
         else {
-            /* do nothing if failure */
+
         }
 
-        // close cursor and db when done
+        close cursor and db when done
         cursor.close();
         db.close();
         return returnList;
     }
 
-    public ArrayList<RoomModel> getAllRooms() {
-
-        ArrayList<RoomModel> rooms = new ArrayList<>();
-
-        SQLiteDatabase db = this.getReadableDatabase();
-
-        Cursor cursor = db.rawQuery("SELECT * FROM " + ROOMS_TABLE + ";", null);
-
-        if (cursor.moveToFirst()) {
-            do {
-                int id = cursor.getInt(
-                        cursor.getColumnIndexOrThrow("room_id"));
-
-                String name = cursor.getString(cursor.getColumnIndexOrThrow("room_name"));
-
-                String type = cursor.getString(cursor.getColumnIndexOrThrow("room_type"));
-
-                int capacity = cursor.getInt(cursor.getColumnIndexOrThrow("room_capacity"));
-
-
-
-                rooms.add(new RoomModel(id, name, type, capacity));
-            }
-            while (cursor.moveToNext());
-        }
-
-        cursor.close();
-
-        return rooms;
-
-    };
 
     public boolean checkDuplicateEmail(String COLUMN_EMAIL) {
         SQLiteDatabase db = this.getReadableDatabase();
@@ -179,5 +206,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
             return true;
         else return false;
     }
+
+      */
 }
 

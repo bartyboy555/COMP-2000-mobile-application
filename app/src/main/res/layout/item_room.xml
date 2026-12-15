@@ -36,6 +36,13 @@
             android:text="Capacity: 6"
             android:textSize="14sp"/>
 
+        <Button
+            android:id="@+id/viewRoomAvailabilityBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#03A9F4"
+            android:text="View Available times" />
+
 
     </LinearLayout>
 
