@@ -1,4 +1,6 @@
 package com.example.comp_2000_mobile_application.database;
+import com.example.comp_2000_mobile_application.models.BookingModel;
+import com.example.comp_2000_mobile_application.models.BookingSlotModel;
 import com.example.comp_2000_mobile_application.models.RoomModel;
 import com.example.comp_2000_mobile_application.models.UserModel;
 
@@ -118,6 +120,45 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         return rooms;
 
     };
+
+    public ArrayList<BookingModel> getRoomBookings(int roomId, String date) {
+
+        ArrayList <BookingModel> bookings = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT * FROM" + BOOKINGS_TABLE +
+                        " WHERE " + COLUMN_ROOM_ID + " = ?" +
+                        " AND " + COLUMN_BOOKING_DATE + " = ? " +
+                        " AND " + COLUMN_BOOKING_STATUS + " = ?",
+                        new String[]{
+                                String.valueOf(roomId),
+                                date,
+                                "CANCELLED"
+                        }
+                        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_ID));
+                int bookingRoomId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ROOM_ID));
+                String username = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_USERNAME));
+                String bookingDate = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_DATE));
+                String startTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_START_TIME));
+                String endTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_END_TIME));
+                String status = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_STATUS));
+
+                BookingModel booking = new BookingModel(id, bookingRoomId, username, bookingDate, startTime, endTime, status);
+
+                bookings.add(booking);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        return bookings;
+
+    }
 
 
 
