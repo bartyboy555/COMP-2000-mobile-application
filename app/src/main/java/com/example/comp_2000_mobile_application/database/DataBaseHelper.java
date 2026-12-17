@@ -127,10 +127,10 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
         SQLiteDatabase db = this.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM" + BOOKINGS_TABLE +
+        Cursor cursor = db.rawQuery("SELECT * FROM " + BOOKINGS_TABLE +
                         " WHERE " + COLUMN_ROOM_ID + " = ?" +
                         " AND " + COLUMN_BOOKING_DATE + " = ? " +
-                        " AND " + COLUMN_BOOKING_STATUS + " = ?",
+                        " AND " + COLUMN_BOOKING_STATUS + " != ?",
                         new String[]{
                                 String.valueOf(roomId),
                                 date,

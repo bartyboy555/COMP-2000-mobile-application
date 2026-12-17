@@ -3,6 +3,7 @@ package com.example.comp_2000_mobile_application.activities;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
@@ -13,11 +14,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.adapters.SlotAdapter;
+import com.example.comp_2000_mobile_application.database.DataBaseHelper;
+import com.example.comp_2000_mobile_application.models.BookingModel;
 import com.example.comp_2000_mobile_application.models.BookingSlotModel;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 
@@ -31,6 +36,16 @@ public class BookRoomSlot extends AppCompatActivity {
 
     int roomId;
 
+    String selectedDate;
+
+    String todaysDate;
+
+    RecyclerView slotsRecyclerView;
+
+    DataBaseHelper dataBaseHelper;
+
+    SlotAdapter slotAdapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,16 +57,44 @@ public class BookRoomSlot extends AppCompatActivity {
             return insets;
         });
 
-        // date picker call and finding xml resources
-        initDatePicker();
+        //finding xml resources
         dateButton = findViewById(R.id.datePickerButton);
         roomTitle = findViewById(R.id.textViewRoomTitle);
+        slotsRecyclerView = findViewById(R.id.slotTimesRecyclerView);
 
         // getting data passed from intent
         roomId = getIntent().getIntExtra("ROOM_ID", -1);
         String roomName = getIntent().getStringExtra("ROOM_NAME");
 
+        // displays room selected as title of activity
         roomTitle.setText("Viewing slots for: "+ roomName);
+
+        Calendar today = Calendar.getInstance();
+
+        selectedDate = getDatabaseDate(
+                today.get(Calendar.DAY_OF_MONTH),
+                today.get(Calendar.MONTH) + 1,
+                today.get(Calendar.YEAR)
+        );
+
+        dateButton.setText(getTodaysDate());
+
+        dataBaseHelper = new DataBaseHelper(this);
+
+
+        // configure recycler view
+
+        slotsRecyclerView.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        // initialize date picker
+        initDatePicker();
+
+        // load todays time slots
+        loadAvailableSlots();
+
+
     }
 
     private void initDatePicker() {
@@ -61,9 +104,15 @@ public class BookRoomSlot extends AppCompatActivity {
             public void onDateSet(DatePicker view, int year, int month, int day) {
 
                 month = month + 1;
-                String date = makeDateString(day, month, year);
-                // changing button text to selected date
-                dateButton.setText(getTodaysDate());
+
+                // store date in database format
+                selectedDate = getDatabaseDate(day, month, year);
+
+                // display date to user
+                dateButton.setText(makeDateString(day, month, year));
+
+                // reload slots for selected date
+                loadAvailableSlots();
             }
         };
 
@@ -140,6 +189,71 @@ public class BookRoomSlot extends AppCompatActivity {
     public void openDatePicker(View view) {
         // opens date picker when button is clicked
         datePickerDialog.show();
+    }
+
+    private ArrayList<BookingSlotModel> generateTimeSlots() {
+
+        // generates time slots for selection in recycler view before updating to say if available or not
+
+        ArrayList<BookingSlotModel> slots = new ArrayList<>();
+
+        for (int hour = 9; hour < 17; hour++) {
+
+            String startTime = String.format("%02d:00", hour);
+            String endTime = String.format("%02d:00", hour + 1);
+
+            slots.add(new BookingSlotModel(startTime, endTime, true));
+        }
+
+        return slots;
+    }
+
+    private void checkSlotAvailability(
+            ArrayList<BookingSlotModel> slots,
+            ArrayList<BookingModel> bookings
+    ) {
+        // checks availability of time slots by checking with the bookings in bookings data model filled with info from database
+        for (BookingSlotModel slot : slots) {
+            for (BookingModel booking : bookings) {
+                if (slot.getStartTime().compareTo(booking.getEndTime()) < 0 &&
+                    slot.getEndTime().compareTo(booking.getStartTime()) > 0) {
+                    slot.setAvailable(false);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void loadAvailableSlots() {
+
+        // generate automatic unfilled in time slots
+        ArrayList<BookingSlotModel> slots = generateTimeSlots();
+
+        // get bookings from database using selected room and today's date (by default)
+        ArrayList<BookingModel> bookings = dataBaseHelper.getRoomBookings(roomId, selectedDate);
+
+        // check for booked slots and mark them unavailable
+        checkSlotAvailability(slots, bookings);
+
+        // create adapter if one doesnt exist
+        if (slotAdapter == null) {
+            slotAdapter = new SlotAdapter(slots, slot -> {
+
+            });
+
+            // attach adapter to recycler view
+            slotsRecyclerView.setAdapter(slotAdapter);
+        }else {
+            // update existing adapter when date changes
+            slotAdapter.updateSlots(slots);
+        }
+        Log.d("BookRoomSlot", "Time slots loaded for: " + selectedDate);
+        Log.d("BookRoomSlot", "Bookings found: " + bookings.size());
+
+    }
+
+    private String getDatabaseDate(int day, int month, int year) {
+        return String.format("%04d-%02d-%02d", year, month, day);
     }
 
 
