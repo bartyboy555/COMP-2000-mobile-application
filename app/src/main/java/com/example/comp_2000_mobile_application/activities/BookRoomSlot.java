@@ -2,12 +2,16 @@ package com.example.comp_2000_mobile_application.activities;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -28,6 +32,14 @@ import java.util.Calendar;
 
 public class BookRoomSlot extends AppCompatActivity {
 
+    public static final String USER_SESSION = "user_session";
+
+    public static final String USERNAME = "username";
+
+    public static final String USER_TYPE = "user_type";
+
+    SharedPreferences userSession;
+
 
     private DatePickerDialog datePickerDialog;
     private Button dateButton;
@@ -35,6 +47,10 @@ public class BookRoomSlot extends AppCompatActivity {
     private TextView roomTitle;
 
     int roomId;
+
+    String sessionUsername;
+
+    String sessionUserType;
 
     String selectedDate;
 
@@ -45,6 +61,8 @@ public class BookRoomSlot extends AppCompatActivity {
     DataBaseHelper dataBaseHelper;
 
     SlotAdapter slotAdapter;
+
+    BookingModel bookingModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +87,11 @@ public class BookRoomSlot extends AppCompatActivity {
         // displays room selected as title of activity
         roomTitle.setText("Viewing slots for: "+ roomName);
 
+        // calling shared preferences and collect username from session for booking details
+        userSession = getSharedPreferences(USER_SESSION, Context.MODE_PRIVATE);
+        sessionUsername = userSession.getString(USERNAME, null);
+        sessionUserType = userSession.getString(USER_TYPE, null);
+
         Calendar today = Calendar.getInstance();
 
         selectedDate = getDatabaseDate(
@@ -77,6 +100,7 @@ public class BookRoomSlot extends AppCompatActivity {
                 today.get(Calendar.YEAR)
         );
 
+        // sets date button to todays date
         dateButton.setText(getTodaysDate());
 
         dataBaseHelper = new DataBaseHelper(this);
@@ -238,6 +262,25 @@ public class BookRoomSlot extends AppCompatActivity {
         // create adapter if one doesnt exist
         if (slotAdapter == null) {
             slotAdapter = new SlotAdapter(slots, slot -> {
+
+                // passing booking info into data model
+                bookingModel = new BookingModel(-1, roomId, sessionUsername, selectedDate, slot.getStartTime(), slot.getEndTime(), "PENDING");
+
+                boolean success = dataBaseHelper.addBooking(bookingModel);
+
+                if (success) {
+                    Toast.makeText(this, "Booking added wait for manager to confirm", Toast.LENGTH_SHORT).show();
+                    if (sessionUserType.equals("Employee")) {
+                        Intent i = new Intent(this, Homepage.class);
+                        startActivity(i);
+                    } else if (sessionUserType.equals("Manager")) {
+                        Intent i = new Intent(this, Homepage.class);
+                        startActivity(i);
+                    }
+                } else {
+                    Toast.makeText(this, "added booking failed", Toast.LENGTH_SHORT).show();
+                }
+
 
             });
 

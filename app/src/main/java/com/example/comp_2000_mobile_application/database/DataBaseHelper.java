@@ -160,6 +160,26 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
     }
 
+    public boolean addBooking(BookingModel bookingModel) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+
+        cv.put(COLUMN_USERNAME, bookingModel.getBookingUsername());
+        cv.put(COLUMN_ROOM_ID, bookingModel.getBookingRoomId());
+        cv.put(COLUMN_BOOKING_DATE, bookingModel.getBookingDate());
+        cv.put(COLUMN_START_TIME, bookingModel.getStartTime());
+        cv.put(COLUMN_END_TIME, bookingModel.getEndTime());
+        cv.put(COLUMN_BOOKING_STATUS, bookingModel.getBookingStatus());
+
+        long insert = db.insert(BOOKINGS_TABLE, null, cv);
+        if (insert == -1) {
+            return false;
+        } else {
+
+            return true;
+        }
+    }
+
 
 
     // redundant User SQL functions
