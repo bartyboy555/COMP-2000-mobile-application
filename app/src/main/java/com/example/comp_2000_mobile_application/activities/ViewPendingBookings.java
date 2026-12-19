@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -49,6 +50,8 @@ public class ViewPendingBookings extends AppCompatActivity {
 
     BookingModel bookingModel;
 
+    TextView noPendingBookings;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,6 +67,7 @@ public class ViewPendingBookings extends AppCompatActivity {
         // finding xml resources
         dateButton = findViewById(R.id.datePickerButton);
         bookingsRecyclerView = findViewById(R.id.bookingsRecyclerView);
+        noPendingBookings = findViewById(R.id.textViewNoPendingBookings);
 
         Calendar today = Calendar.getInstance();
 
@@ -187,25 +191,35 @@ public class ViewPendingBookings extends AppCompatActivity {
         // get pending bookings from database
         ArrayList<BookingModel> bookings = dataBaseHelper.getPendingBookings(selectedDate);
 
-        if (bookingAdapter == null) {
-            bookingAdapter = new BookingAdapter(bookings, new BookingAdapter.OnBookingClickListener() {
-
-                @Override
-                public void onBookingCancel(BookingModel booking) {
-                    // cancel booking
-                }
-
-                @Override
-                public void onBookingConfirm(BookingModel booking) {
-                    // confirm booking
-                }
-
-            });
-
-            bookingsRecyclerView.setAdapter(bookingAdapter);
+        // if no bookings exist for date select display text view message to user and remove recycler view
+        if (bookings.isEmpty()) {
+            noPendingBookings.setVisibility(View.VISIBLE);
+            bookingsRecyclerView.setVisibility(View.GONE);
         } else {
-            // update existing adapter with new bookings
-            bookingAdapter.updateBookings(bookings);
+            noPendingBookings.setVisibility(View.GONE);
+            bookingsRecyclerView.setVisibility(View.VISIBLE);
+
+
+            if (bookingAdapter == null) {
+                bookingAdapter = new BookingAdapter(bookings, new BookingAdapter.OnBookingClickListener() {
+
+                    @Override
+                    public void onBookingCancel(BookingModel booking) {
+                        // cancel booking
+                    }
+
+                    @Override
+                    public void onBookingConfirm(BookingModel booking) {
+                        // confirm booking
+                    }
+
+                });
+
+                bookingsRecyclerView.setAdapter(bookingAdapter);
+            } else {
+                // update existing adapter with new bookings
+                bookingAdapter.updateBookings(bookings);
+            }
         }
 
     }

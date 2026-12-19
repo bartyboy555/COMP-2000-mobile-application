@@ -172,11 +172,19 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
         SQLiteDatabase db = this.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT b.*, r.room_name " +
-                "FROM " + BOOKINGS_TABLE + " b " +
-                "INNER JOIN " + ROOMS_TABLE + " r " +
-                "ON b.room_id = r.room_id",  null);
+        Cursor cursor = db.rawQuery(
+                "SELECT b.*, r.room_name " +
+                        "FROM " + BOOKINGS_TABLE + " b " +
+                        "INNER JOIN " + ROOMS_TABLE + " r " +
+                        "ON b.room_id = r.room_id " +
+                        "WHERE b." + COLUMN_BOOKING_DATE + " = ? " +
+                        "AND b." + COLUMN_BOOKING_STATUS + " = ?",
 
+                new String[]{
+                        date,
+                        "PENDING"
+                }
+        );
         if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_ID));
