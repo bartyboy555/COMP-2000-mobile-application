@@ -31,4 +31,6 @@ public class Homepage extends AppCompatActivity {
         Intent i = new Intent(this, ViewAvailableRooms.class);
         startActivity(i);
     }
+
+
 }

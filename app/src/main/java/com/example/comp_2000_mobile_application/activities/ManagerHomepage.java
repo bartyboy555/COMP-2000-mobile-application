@@ -1,6 +1,8 @@
 package com.example.comp_2000_mobile_application.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -22,5 +24,15 @@ public class ManagerHomepage extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    public void launchAvailableRooms (View v) {
+        Intent i = new Intent(this, ViewAvailableRooms.class);
+        startActivity(i);
+    }
+
+    public void launchPendingBookings (View v) {
+        Intent i = new Intent(this, ViewPendingBookings.class);
+        startActivity(i);
     }
 }

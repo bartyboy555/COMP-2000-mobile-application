@@ -123,6 +123,8 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
     public ArrayList<BookingModel> getRoomBookings(int roomId, String date) {
 
+        // get room bookings of specific room and date
+
         ArrayList <BookingModel> bookings = new ArrayList<>();
 
         SQLiteDatabase db = this.getReadableDatabase();
@@ -149,6 +151,44 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                 String status = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_STATUS));
 
                 BookingModel booking = new BookingModel(id, bookingRoomId, username, bookingDate, startTime, endTime, status);
+
+                bookings.add(booking);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        return bookings;
+
+    }
+
+
+
+    public ArrayList<BookingModel> getPendingBookings(String date) {
+
+        // get all pending room bookings on specific date for specific room
+
+        ArrayList <BookingModel> bookings = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT b.*, r.room_name " +
+                "FROM " + BOOKINGS_TABLE + " b " +
+                "INNER JOIN " + ROOMS_TABLE + " r " +
+                "ON b.room_id = r.room_id",  null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_ID));
+                int bookingRoomId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ROOM_ID));
+                String username = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_USERNAME));
+                String bookingDate = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_DATE));
+                String startTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_START_TIME));
+                String endTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_END_TIME));
+                String status = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_STATUS));
+                String roomName = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ROOM_NAME));
+
+                BookingModel booking = new BookingModel(id, bookingRoomId, username, bookingDate, startTime, endTime, status, roomName);
 
                 bookings.add(booking);
 

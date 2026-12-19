@@ -65,7 +65,7 @@ public class  MainActivity extends AppCompatActivity {
 
         // if session fields are null then user is not logged in otherwise log in user
         if (sessionUsername != null && sessionUserType !=null) {
-            if (sessionUserType.equals("Manager")) {
+            if (sessionUserType.equalsIgnoreCase("Manager")) {
                 Intent i = new Intent(MainActivity.this, ManagerHomepage.class);
                 startActivity(i);
                 finish();

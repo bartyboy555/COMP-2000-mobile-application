@@ -8,6 +8,7 @@
     tools:context=".activities.ManagerHomepage">
 
 
+
     <include
         android:id="@+id/toolbar"
         layout="@layout/toolbar"
@@ -36,12 +37,24 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="1.0" />
 
+    <Button
+        android:id="@+id/viewPendingBookingsbtn"
+        android:layout_width="236dp"
+        android:layout_height="55dp"
+        android:backgroundTint="#2196F3"
+        android:text="View pending bookings"
+        android:onClick="launchPendingBookings"
+        app:layout_constraintBottom_toTopOf="@+id/textView8"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/managerTitleText" />
+
     <TextView
         android:id="@+id/textView8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="71dp"
-        android:layout_marginTop="152dp"
+        android:layout_marginTop="388dp"
         android:layout_marginEnd="36dp"
         android:text="Looking to book a room?"
         android:textSize="24sp"
@@ -59,13 +72,14 @@
         android:layout_marginTop="62dp"
         android:layout_marginEnd="44dp"
         android:backgroundTint="#2196F3"
+        android:onClick="launchAvailableRooms"
         android:text="View available rooms"
         app:layout_constraintBottom_toTopOf="@+id/button4"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.209"
+        app:layout_constraintHorizontal_bias="0.186"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/textView8"
-        app:layout_constraintVertical_bias="0.371" />
+        app:layout_constraintVertical_bias="0.243" />
 
     <Button
         android:id="@+id/button4"

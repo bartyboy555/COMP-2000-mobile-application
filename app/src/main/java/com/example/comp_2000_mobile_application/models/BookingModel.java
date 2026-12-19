@@ -8,7 +8,7 @@ public class BookingModel {
 
     int bookingRoomId;
 
-    String bookingDate, startTime, endTime, bookingStatus;
+    String bookingDate, startTime, endTime, bookingStatus, roomName;
 
     // constructors
 
@@ -21,6 +21,11 @@ public class BookingModel {
         this.startTime = startTime;
         this.endTime = endTime;
         this.bookingStatus = bookingStatus;
+    }
+
+    public BookingModel(int id, int bookingRoomId, String bookingUsername, String bookingDate, String endTime, String startTime, String bookingStatus, String roomName) {
+        this(id, bookingRoomId, bookingUsername, bookingDate, startTime, endTime, bookingStatus);
+        this.roomName = roomName;
     }
 
     // to string
@@ -97,6 +102,14 @@ public class BookingModel {
 
     public void setBookingStatus(String bookingStatus) {
         this.bookingStatus = bookingStatus;
+    }
+
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public void setRoomName(String roomName) {
+        this.roomName = roomName;
     }
 }
 
