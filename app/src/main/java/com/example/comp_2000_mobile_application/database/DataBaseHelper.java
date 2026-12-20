@@ -228,6 +228,36 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    public boolean confirmBooking(int bookingId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues cv = new ContentValues();
+        cv.put(COLUMN_BOOKING_STATUS, "CONFIRMED");
+
+        int rowsUpdated = db.update(
+                BOOKINGS_TABLE,
+                cv,
+                COLUMN_BOOKING_ID + " = ?",
+                new String[] {String.valueOf(bookingId)}
+        );
+        return rowsUpdated > 0;
+    }
+
+    public boolean cancelBooking(int bookingId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+    ContentValues cv = new ContentValues();
+    cv.put(COLUMN_BOOKING_STATUS, "CANCELLED");
+
+    int rowsUpdated = db.update(
+            BOOKINGS_TABLE,
+            cv,
+            COLUMN_BOOKING_ID + " = ?",
+            new String[] {String.valueOf(bookingId)}
+    );
+        return rowsUpdated > 0;
+    }
+
 
 
     // redundant User SQL functions

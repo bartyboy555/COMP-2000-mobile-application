@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.manager;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -19,7 +20,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp_2000_mobile_application.R;
 import com.example.comp_2000_mobile_application.adapters.BookingAdapter;
-import com.example.comp_2000_mobile_application.adapters.SlotAdapter;
 import com.example.comp_2000_mobile_application.database.DataBaseHelper;
 import com.example.comp_2000_mobile_application.models.BookingModel;
 
@@ -205,12 +205,32 @@ public class ViewPendingBookings extends AppCompatActivity {
 
                     @Override
                     public void onBookingCancel(BookingModel booking) {
-                        // cancel booking
+                        // cancel booking - change booking status in db
+                        boolean confirmationSuccess = dataBaseHelper.cancelBooking(booking.getId());
+
+                        if (confirmationSuccess) {
+                            Toast.makeText(ViewPendingBookings.this, "Booking Cancelled", Toast.LENGTH_SHORT).show();
+                            // refresh bookings load to removed updated booking
+                            loadPendingBookings();
+                        } else {
+                            Toast.makeText(ViewPendingBookings.this, "Error Cancelling Booking", Toast.LENGTH_SHORT).show();
+                        }
+
+
                     }
 
                     @Override
                     public void onBookingConfirm(BookingModel booking) {
                         // confirm booking
+                        boolean confirmationSuccess = dataBaseHelper.confirmBooking(booking.getId());
+
+                        if (confirmationSuccess) {
+                            Toast.makeText(ViewPendingBookings.this, "Booking Confirmed", Toast.LENGTH_SHORT).show();
+                            // refresh bookings load to removed updated booking
+                            loadPendingBookings();
+                        } else {
+                            Toast.makeText(ViewPendingBookings.this, "Error Confirming Bookings", Toast.LENGTH_SHORT).show();
+                        }
                     }
 
                 });

@@ -47,7 +47,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.ViewPendingBookings"
+            android:name=".activities.manager.ViewPendingBookings"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
