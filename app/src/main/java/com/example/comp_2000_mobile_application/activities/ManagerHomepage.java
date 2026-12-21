@@ -36,4 +36,10 @@ public class ManagerHomepage extends AppCompatActivity {
         Intent i = new Intent(this, ViewPendingBookings.class);
         startActivity(i);
     }
+
+    public void launchYourBookings (View v) {
+        // shows user their own bookings
+        Intent i = new Intent(this, ViewOwnBookings.class);
+        startActivity(i);
+    }
 }

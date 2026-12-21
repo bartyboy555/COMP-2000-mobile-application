@@ -90,6 +90,7 @@
         android:layout_marginBottom="108dp"
         android:backgroundTint="#2196F3"
         android:text="View your bookings"
+        android:onClick="launchYourBookings"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.186"

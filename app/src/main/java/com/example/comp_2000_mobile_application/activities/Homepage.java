@@ -32,5 +32,11 @@ public class Homepage extends AppCompatActivity {
         startActivity(i);
     }
 
+    public void launchYourBookings (View v) {
+        // shows user their own bookings
+        Intent i = new Intent(this, ViewOwnBookings.class);
+        startActivity(i);
+    }
+
 
 }

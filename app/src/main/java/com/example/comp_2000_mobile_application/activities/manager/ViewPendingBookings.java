@@ -29,13 +29,6 @@ import java.util.Calendar;
 public class ViewPendingBookings extends AppCompatActivity {
 
 
-    public static final String USER_SESSION = "user_session";
-
-    public static final String USERNAME = "username";
-
-    public static final String USER_TYPE = "user_type";
-
-    SharedPreferences userSession;
 
     private DatePickerDialog datePickerDialog;
     private Button dateButton;
@@ -233,7 +226,8 @@ public class ViewPendingBookings extends AppCompatActivity {
                         }
                     }
 
-                });
+                } , true
+                );
 
                 bookingsRecyclerView.setAdapter(bookingAdapter);
             } else {

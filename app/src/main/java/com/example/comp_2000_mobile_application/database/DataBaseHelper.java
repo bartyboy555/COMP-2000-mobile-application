@@ -208,6 +208,50 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
     }
 
+    public ArrayList<BookingModel> getUsersBookings(String userName) {
+
+        // get all users room bookings
+
+        ArrayList <BookingModel> bookings = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT b.*, r.room_name " +
+                        "FROM " + BOOKINGS_TABLE + " b " +
+                        "INNER JOIN " + ROOMS_TABLE + " r " +
+                        "ON b.room_id = r.room_id " +
+                        "WHERE b." + COLUMN_USERNAME + " = ? ",
+
+                new String[]{
+                        userName
+                }
+        );
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_ID));
+                int bookingRoomId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ROOM_ID));
+                String username = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_USERNAME));
+                String bookingDate = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_DATE));
+                String startTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_START_TIME));
+                String endTime = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_END_TIME));
+                String status = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_BOOKING_STATUS));
+                String roomName = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ROOM_NAME));
+
+                BookingModel booking = new BookingModel(id, bookingRoomId, username, bookingDate, startTime, endTime, status, roomName);
+
+                bookings.add(booking);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        return bookings;
+
+    }
+
+
+
     public boolean addBooking(BookingModel bookingModel) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();

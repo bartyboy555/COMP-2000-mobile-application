@@ -50,6 +50,10 @@
             android:name=".activities.manager.ViewPendingBookings"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.ViewOwnBookings"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

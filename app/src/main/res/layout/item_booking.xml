@@ -16,13 +16,6 @@
 
 
         <TextView
-            android:id="@+id/textViewRoomId"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Room id:"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-        <TextView
             android:id="@+id/textViewRoomName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,6 +52,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Booked by user:"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textViewBookingStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status:"
             android:textSize="20sp"
             android:textStyle="bold" />
 

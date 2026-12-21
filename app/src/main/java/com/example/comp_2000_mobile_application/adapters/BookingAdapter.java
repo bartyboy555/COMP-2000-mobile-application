@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp_2000_mobile_application.R;
 import com.example.comp_2000_mobile_application.models.BookingModel;
-import com.example.comp_2000_mobile_application.models.BookingSlotModel;
 
 
 import org.jspecify.annotations.NonNull;
@@ -22,28 +21,31 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
     private OnBookingClickListener listener;
 
+    private boolean managerMode;
 
-    public BookingAdapter(ArrayList<BookingModel> bookings, OnBookingClickListener listener) {
+
+    public BookingAdapter(ArrayList<BookingModel> bookings, OnBookingClickListener listener, boolean managerMode) {
         this.bookings = bookings;
         this.listener = listener;
+        this.managerMode = managerMode;
     }
 
 
     public static class BookingViewHolder extends RecyclerView.ViewHolder {
 
-        TextView roomId, roomTitle, timeSlotStartTime, timeSlotEndTime, bookingDate, username;
+        TextView roomTitle, timeSlotStartTime, timeSlotEndTime, bookingDate, username, status;
 
         Button cancelBookingBtn, confirmBookingBtn;
 
         public BookingViewHolder(View itemView) {
             super(itemView);
 
-            roomId = itemView.findViewById(R.id.textViewRoomId);
             roomTitle = itemView.findViewById(R.id.textViewRoomName);
             timeSlotStartTime = itemView.findViewById(R.id.textViewTimeSlotStartTime);
             timeSlotEndTime = itemView.findViewById(R.id.textViewTimeSlotEndTime);
             bookingDate = itemView.findViewById(R.id.textViewDateBooked);
             username = itemView.findViewById(R.id.textViewBookedByUser);
+            status = itemView.findViewById(R.id.textViewBookingStatus);
             cancelBookingBtn = itemView.findViewById(R.id.cancelPendingBookingBtn);
             confirmBookingBtn = itemView.findViewById(R.id.confirmPendingBookingBtn);
         }
@@ -55,7 +57,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
     public BookingViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_pending_booking, parent, false);
+                .inflate(R.layout.item_booking, parent, false);
 
         return new BookingViewHolder(view);
     }
@@ -65,26 +67,44 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
         BookingModel booking = bookings.get(position);
 
+
         // changes booking cards using bookingmodel passed with db table data
 
-        holder.roomId.setText("Room id: " + booking.getBookingRoomId());
         holder.roomTitle.setText("Room Name: " + booking.getRoomName());
         holder.timeSlotEndTime.setText("Start time: " + booking.getStartTime());
         holder.timeSlotStartTime.setText("End Time: " + booking.getEndTime());
         holder.bookingDate.setText("Booking date: " + booking.getBookingDate());
         holder.username.setText("Booked by user: " + booking.getBookingUsername());
+        holder.status.setText(("Booking Status: " + booking.getBookingStatus()));
+
+        // remove cancel button if booking is already cancelled
+        if (booking.getBookingStatus().equalsIgnoreCase("CANCELLED")) {
+            holder.cancelBookingBtn.setVisibility(View.GONE);
+        } else {
+            holder.cancelBookingBtn.setVisibility(View.VISIBLE);
+        }
 
         holder.cancelBookingBtn.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onBookingCancel(booking);
+
             }
         });
 
-        holder.confirmBookingBtn.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onBookingConfirm(booking);
-            }
-        });
+        if (managerMode && booking.getBookingStatus().equalsIgnoreCase("PENDING")) {
+
+            // set confirm button visible if user is a manager
+            holder.confirmBookingBtn.setVisibility(View.VISIBLE);
+
+            holder.confirmBookingBtn.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onBookingConfirm(booking);
+                }
+            });
+        } else {
+            // remove confirm button if user is employee
+            holder.confirmBookingBtn.setVisibility(View.GONE);
+        }
 
     }
 
