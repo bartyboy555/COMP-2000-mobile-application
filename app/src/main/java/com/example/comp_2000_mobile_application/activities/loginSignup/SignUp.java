@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.loginSignup;
 
 import android.content.Intent;
 import android.os.Bundle;

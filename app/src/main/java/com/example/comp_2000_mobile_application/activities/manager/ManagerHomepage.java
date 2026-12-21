@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.manager;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,8 +11,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
-import com.example.comp_2000_mobile_application.activities.manager.ManageUsers;
-import com.example.comp_2000_mobile_application.activities.manager.ViewPendingBookings;
+import com.example.comp_2000_mobile_application.activities.createBooking.ViewAvailableRooms;
+import com.example.comp_2000_mobile_application.activities.ViewOwnBookings;
 
 public class ManagerHomepage extends AppCompatActivity {
 

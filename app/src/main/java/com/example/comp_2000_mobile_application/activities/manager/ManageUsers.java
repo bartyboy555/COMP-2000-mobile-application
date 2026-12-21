@@ -27,8 +27,7 @@ public class ManageUsers extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.manage_users);
 
-
-        // get xml resources
+        // set xml resources
         usersRecyclerView = findViewById(R.id.usersRecyclerView);
 
         // set up recycler view
@@ -36,20 +35,42 @@ public class ManageUsers extends AppCompatActivity {
                 new LinearLayoutManager(this)
         );
 
+        // initialise users list
         users = new ArrayList<>();
 
-        userAdapter = new UserAdapter(users);
+        // initialise adapter
+        userAdapter = new UserAdapter(users, new UserAdapter.OnUserClickListener() {
+            @Override
+            public void onUserSetManager(UserModel user) {
+                // set user to be a manager
+
+                user.setUserType("Manager");
+
+                EmployeeService.makeUserManager(ManageUsers.this, user.getUserName(), user);
+                Toast.makeText(ManageUsers.this, "Promoting User to Manager please wait...", Toast.LENGTH_SHORT).show();
+                loadUsers();
+            }
+
+            @Override
+            public void onUserDelete(UserModel user) {
+                // delete user
+                EmployeeService.deleteUser(ManageUsers.this, user.getUserName());
+                Toast.makeText(ManageUsers.this, "Deleting User please wait...", Toast.LENGTH_SHORT).show();
+                loadUsers();
+            }
+        });
 
         usersRecyclerView.setAdapter(userAdapter);
 
-        // get users from api
-        Toast.makeText(this, "getting users wait a second please", Toast.LENGTH_SHORT).show();
+        // get users from API
+        Toast.makeText(this, "Getting users, please wait...", Toast.LENGTH_SHORT).show();
+
         loadUsers();
     }
 
     private void loadUsers() {
 
-        EmployeeService.getAllUsers(this ,response -> {
+        EmployeeService.getAllUsers(this, response -> {
 
             users.clear();
 
@@ -58,12 +79,13 @@ public class ManageUsers extends AppCompatActivity {
             }
 
             userAdapter.notifyDataSetChanged();
+
         }, error -> {
+
             error.printStackTrace();
 
-            Toast.makeText(this, "Unable to retrieve users", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "unable to get users", Toast.LENGTH_SHORT).show();
+
         });
-
-
     }
 }

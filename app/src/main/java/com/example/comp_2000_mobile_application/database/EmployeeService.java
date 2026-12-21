@@ -160,4 +160,62 @@ public class EmployeeService {
 
     }
 
+    public static void makeUserManager(Context context, String username, UserModel user) {
+        initQueue(context);
+        String url = BASE_URL + "/update_user/" + STUDENT_ID + "/" + android.net.Uri.encode(username);
+
+        try {
+            JSONObject jsonRequest = new JSONObject(gson.toJson(user));
+
+            // put request
+            JsonObjectRequest request = new JsonObjectRequest(
+                    Request.Method.PUT,
+                    url,
+                    jsonRequest,
+
+                    response -> {
+                        Log.d("EmployeeService", "User updated successfully");
+                    },
+
+                    error -> {
+                        Log.e("API_ERROR", "unable to update user", error);
+
+                        if (error.networkResponse != null) {
+                            Log.e("API_ERROR" ,"Status code:" + error.networkResponse.statusCode);
+                        }
+                    }
+            );
+
+            requestQueue.add(request);
+        } catch (JSONException e) {
+            Log.e("EmployeeService", "invalid JSON format", e);
+        }
+    }
+
+    public static void deleteUser(Context context, String username) {
+        initQueue(context);
+        String url = BASE_URL + "/delete_user/" + STUDENT_ID + "/" + android.net.Uri.encode(username);
+
+        StringRequest request = new StringRequest(
+                Request.Method.DELETE,
+                url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        // on success
+                        Log.d("EmployeeService", "user deleted successfully");
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError volleyError) {
+                        // on error
+                        Log.e("API_ERROR", "Error deleting user: " + volleyError.getMessage());
+                    }
+                }
+        );
+
+        requestQueue.add(request);
+    }
+
 }

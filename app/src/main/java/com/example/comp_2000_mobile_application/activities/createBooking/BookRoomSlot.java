@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.createBooking;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.activities.Homepage;
 import com.example.comp_2000_mobile_application.adapters.SlotAdapter;
 import com.example.comp_2000_mobile_application.database.DataBaseHelper;
 import com.example.comp_2000_mobile_application.models.BookingModel;

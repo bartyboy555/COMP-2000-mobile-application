@@ -1,13 +1,9 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.createBooking;
 
 
-import android.app.AlertDialog;
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
-import android.widget.DatePicker;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -23,7 +19,6 @@ import com.example.comp_2000_mobile_application.database.DataBaseHelper;
 import com.example.comp_2000_mobile_application.models.RoomModel;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 
 public class ViewAvailableRooms extends AppCompatActivity {
 

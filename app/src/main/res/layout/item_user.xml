@@ -66,7 +66,7 @@
             android:text="Make User Manager" />
 
         <Button
-            android:id="@+id/deleteUserBookingBtn"
+            android:id="@+id/deleteUserBtn"
             android:layout_width="321dp"
             android:layout_height="50dp"
             android:layout_marginStart="24dp"

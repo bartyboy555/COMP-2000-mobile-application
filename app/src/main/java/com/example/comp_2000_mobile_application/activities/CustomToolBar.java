@@ -1,18 +1,16 @@
 package com.example.comp_2000_mobile_application.activities;
 
-import static androidx.core.content.ContextCompat.startActivity;
-
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.util.AttributeSet;
-import android.view.MenuItem;
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.activities.loginSignup.MainActivity;
 
 public class CustomToolBar extends RelativeLayout {
 

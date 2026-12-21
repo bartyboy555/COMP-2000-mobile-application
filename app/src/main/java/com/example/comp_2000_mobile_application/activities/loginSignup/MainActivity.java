@@ -1,4 +1,4 @@
-package com.example.comp_2000_mobile_application.activities;
+package com.example.comp_2000_mobile_application.activities.loginSignup;
 
 import static android.app.PendingIntent.getActivity;
 
@@ -18,6 +18,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.activities.Homepage;
+import com.example.comp_2000_mobile_application.activities.manager.ManagerHomepage;
 import com.example.comp_2000_mobile_application.database.EmployeeService;
 
 public class  MainActivity extends AppCompatActivity {
