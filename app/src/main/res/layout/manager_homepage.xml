@@ -41,13 +41,28 @@
         android:id="@+id/viewPendingBookingsbtn"
         android:layout_width="236dp"
         android:layout_height="55dp"
+        android:layout_marginTop="92dp"
         android:backgroundTint="#2196F3"
-        android:text="View pending bookings"
         android:onClick="launchPendingBookings"
-        app:layout_constraintBottom_toTopOf="@+id/textView8"
+        android:text="View pending bookings"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.554"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/managerTitleText" />
+
+    <Button
+        android:id="@+id/manageUsersBtn"
+        android:layout_width="236dp"
+        android:layout_height="55dp"
+        android:layout_marginBottom="44dp"
+        android:backgroundTint="#2196F3"
+        android:onClick="launchManageUsers"
+        android:text="Manage Users"
+        app:layout_constraintBottom_toTopOf="@+id/textView8"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.548"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewPendingBookingsbtn" />
 
     <TextView
         android:id="@+id/textView8"

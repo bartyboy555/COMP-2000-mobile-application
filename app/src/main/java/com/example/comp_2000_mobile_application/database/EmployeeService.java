@@ -8,8 +8,10 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.comp_2000_mobile_application.models.UserModel;
+import com.example.comp_2000_mobile_application.models.UsersResponse;
 import com.google.gson.Gson;
 
 import org.json.JSONException;
@@ -18,6 +20,8 @@ import org.json.JSONObject;
 public class EmployeeService {
 
     private static final String BASE_URL =  "http://10.240.72.28/comp2000/coursework/";
+
+    private static final String STUDENT_ID = "25100171";
     private static RequestQueue requestQueue;
     private static final Gson gson = new Gson();
 
@@ -30,7 +34,7 @@ public class EmployeeService {
 
     public static void addUser(Context context, UserModel userModel) {
         initQueue(context);
-        String url = BASE_URL + "create_user/25100171";
+        String url = BASE_URL + "create_user/" + STUDENT_ID;
 
         try {
             JSONObject jsonRequest = new JSONObject(gson.toJson(userModel));
@@ -79,7 +83,7 @@ public class EmployeeService {
         initQueue(context);
 
         // encodes username in api url to give correct format for the api encase username has spaces or other special characters
-        String url = BASE_URL + "read_user/25100171/" + android.net.Uri.encode(username);
+        String url = BASE_URL + "read_user/" + STUDENT_ID + "/" + android.net.Uri.encode(username);
 
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.GET,
@@ -129,6 +133,31 @@ public class EmployeeService {
         );
 
         requestQueue.add(request);
+    }
+
+    public static void getAllUsers(Context context,
+        Response.Listener<UsersResponse> listener,
+        Response.ErrorListener errorListener
+    ) {
+        initQueue(context);
+        String url = BASE_URL + "read_all_users/" + STUDENT_ID;
+
+        StringRequest request = new StringRequest(
+                Request.Method.GET,
+                url,
+                response -> {
+                    Gson gson = new Gson();
+
+                    UsersResponse usersResponse =
+                            gson.fromJson(response, UsersResponse.class);
+
+                    listener.onResponse(usersResponse);
+                },
+                errorListener
+        );
+
+        requestQueue.add(request);
+
     }
 
 }

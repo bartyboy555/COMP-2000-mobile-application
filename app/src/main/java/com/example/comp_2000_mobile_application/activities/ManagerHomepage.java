@@ -11,6 +11,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp_2000_mobile_application.R;
+import com.example.comp_2000_mobile_application.activities.manager.ManageUsers;
 import com.example.comp_2000_mobile_application.activities.manager.ViewPendingBookings;
 
 public class ManagerHomepage extends AppCompatActivity {
@@ -40,6 +41,12 @@ public class ManagerHomepage extends AppCompatActivity {
     public void launchYourBookings (View v) {
         // shows user their own bookings
         Intent i = new Intent(this, ViewOwnBookings.class);
+        startActivity(i);
+    }
+
+    public void launchManageUsers (View v) {
+        // launches manage users page
+        Intent i = new Intent (this, ManageUsers.class);
         startActivity(i);
     }
 }
